@@ -1,0 +1,178 @@
+/* ==========================================================================
+   agendamento.css — Página pública de agendamento em tempo real
+   ========================================================================== */
+
+.pagina-agendamento {
+  background: var(--light);
+  min-height: 100vh;
+}
+
+/* ------------------------------- Hero --------------------------------- */
+.hero-ag {
+  background: var(--dark);
+  color: #fff;
+  padding: 64px 8% 56px;
+  text-align: center;
+}
+
+.hero-ag .tag { color: #a9c6b6; }
+.hero-ag h1 { font-size: clamp(30px, 4.5vw, 46px); margin: 14px 0 12px; line-height: 1.15; }
+.hero-ag p { color: #c8d6cd; max-width: 620px; margin: 0 auto; font-size: 16.5px; }
+
+.conteudo-agendamento {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 6% 80px;
+}
+
+.voltar-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+.voltar-site:hover { text-decoration: underline; }
+
+/* ------------------------------ Blocos -------------------------------- */
+.bloco {
+  background: #fff;
+  border: 1px solid #eaeee9;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.titulo-bloco {
+  font-size: 15px;
+  color: var(--dark);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo-selecao { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.campo-selecao label { font-size: 13px; font-weight: bold; color: var(--dark); }
+.campo-selecao select { border-radius: 8px; padding: 13px 14px !important; }
+
+/* -------------------------------- Dias -------------------------------- */
+.dias-ag {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
+}
+
+.dia-chip {
+  border: 1.5px solid #e2e7e0;
+  background: #fbfcfa;
+  border-radius: 11px;
+  padding: 13px 8px 11px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: .15s;
+}
+.dia-chip:hover:not(:disabled) { border-color: var(--green); transform: translateY(-2px); }
+.dia-chip.ativo { background: var(--green); border-color: var(--green); color: #fff; }
+.dia-chip.ativo .dia-semana, .dia-chip.ativo .dia-mes, .dia-chip.ativo .dia-vagas { color: #dcebe2; }
+.dia-chip.sem-vagas { opacity: .42; cursor: not-allowed; }
+
+.dia-semana { font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; color: #8a938c; }
+.dia-num { font-size: 22px; color: var(--dark); line-height: 1.1; }
+.dia-mes { font-size: 11.5px; color: #8a938c; text-transform: capitalize; }
+.dia-vagas { font-size: 11px; color: var(--green); font-weight: bold; margin-top: 3px; }
+
+/* ------------------------------ Horários ------------------------------ */
+.horarios-ag {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 10px;
+}
+
+.hora-chip {
+  border: 1.5px solid #e2e7e0;
+  background: #fbfcfa;
+  border-radius: 9px;
+  padding: 13px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--dark);
+  cursor: pointer;
+  font-family: inherit;
+  transition: .15s;
+}
+.hora-chip:hover { border-color: var(--green); color: var(--green); }
+.hora-chip.ativo { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* --------------------------- Formulário ------------------------------- */
+.form-agendamento { display: flex; flex-direction: column; gap: 13px; }
+.form-agendamento label { font-size: 13px; font-weight: bold; color: var(--dark); }
+.form-agendamento input[readonly] { background: #f4f6f3; color: #55605a; }
+
+.aviso-privacidade {
+  font-size: 12.5px;
+  color: #8a938c;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ----------------------------- Sucesso -------------------------------- */
+.tela-sucesso {
+  background: #fff;
+  border: 1px solid #eaeee9;
+  border-radius: 14px;
+  padding: 46px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  animation: surgir .35s ease;
+}
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.icone-sucesso {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tela-sucesso h2 { color: var(--dark); font-size: 26px; }
+.resumo-sucesso { font-size: 17px; color: var(--text); display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+.tela-sucesso > p { color: #7a857d; font-size: 15px; }
+.acoes-sucesso { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* ============================ RESPONSIVO ============================= */
+@media (max-width: 700px) {
+  .hero-ag { padding: 46px 6% 40px; }
+  .conteudo-agendamento { padding: 26px 5% 70px; }
+  .bloco { padding: 18px 16px; }
+  .dias-ag { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .horarios-ag { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .dia-num { font-size: 19px; }
+}
+
+@media (max-width: 400px) {
+  .dias-ag { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

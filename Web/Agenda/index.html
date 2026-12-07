@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solicite seu horário de psicoterapia presencial ou online.">
+  <meta name="theme-color" content="#426b58">
+  <title>Agendamento | Psicoterapia</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/agenda.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Página inicial"><span class="brand-mark">+</span><span>Psicologia <b>& Cuidado</b></span></a>
+  <a class="back-link" href="../index.html">Voltar ao site <span aria-hidden="true">↗</span></a>
+</header>
+
+<main class="page-shell">
+  <section class="intro">
+    <span class="eyebrow">CUIDADO COM VOCÊ</span>
+    <h1>Vamos encontrar um<br><em>horário para você?</em></h1>
+    <p>Escolha a modalidade, o melhor dia e um horário disponível. Depois, envie sua solicitação para confirmação.</p>
+    <div class="trust-line"><span>♡</span> Atendimento com acolhimento, respeito e privacidade</div>
+  </section>
+
+  <section class="booking-card" aria-labelledby="booking-title">
+    <div class="card-heading">
+      <div><span class="step-label">AGENDAMENTO</span><h2 id="booking-title">Solicite seu atendimento</h2></div>
+      <span class="secure-note">● Processo simples</span>
+    </div>
+
+    <ol class="progress" aria-label="Etapas do agendamento">
+      <li class="active" data-step-indicator="1"><span>1</span><small>Atendimento</small></li>
+      <li data-step-indicator="2"><span>2</span><small>Data e horário</small></li>
+      <li data-step-indicator="3"><span>3</span><small>Seus dados</small></li>
+    </ol>
+
+    <form id="bookingForm" novalidate>
+      <section class="step-panel active" data-step="1">
+        <div class="section-kicker">ETAPA 01</div>
+        <h3>Como prefere ser atendido?</h3>
+        <p class="muted">Selecione a modalidade do atendimento.</p>
+        <div class="mode-grid">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="Presencial" required>
+            <span class="mode-icon">⌂</span><strong>Presencial</strong><small>No consultório</small>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="Online">
+            <span class="mode-icon">▣</span><strong>Online</strong><small>Por videochamada</small>
+          </label>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>A solicitação não confirma automaticamente a consulta. O horário será confirmado após análise da agenda.</p></div>
+        <div class="actions end"><button class="btn primary" type="button" id="toStep2" disabled>Continuar <span>→</span></button></div>
+      </section>
+
+      <section class="step-panel" data-step="2">
+        <div class="section-kicker">ETAPA 02</div>
+        <h3>Escolha uma data e um horário</h3>
+        <p class="muted">Os horários seguem a disponibilidade configurada pelo profissional.</p>
+        <div class="calendar-wrap">
+          <div class="calendar-head">
+            <button type="button" class="icon-btn" id="prevMonth" aria-label="Mês anterior">‹</button>
+            <strong id="monthLabel"></strong>
+            <button type="button" class="icon-btn" id="nextMonth" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="calendar-grid weekdays" aria-hidden="true">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="calendar-grid" id="calendarDays" aria-label="Dias do mês"></div>
+          <div class="calendar-legend"><span><i class="legend-dot available"></i>Com horários</span><span><i class="legend-dot selected"></i>Selecionado</span></div>
+        </div>
+        <div class="slots-area">
+          <div class="slots-title"><strong id="selectedDateLabel">Selecione uma data</strong><span id="slotsHint"> </span></div>
+          <div id="timeSlots" class="time-slots"><p class="empty-state">Escolha um dia destacado no calendário para ver os horários.</p></div>
+        </div>
+        <div class="actions split"><button class="btn secondary" type="button" data-back="1">Voltar</button><button class="btn primary" type="button" id="toStep3" disabled>Continuar <span>→</span></button></div>
+      </section>
+
+      <section class="step-panel" data-step="3">
+        <div class="section-kicker">ETAPA 03</div>
+        <h3>Conte-nos como podemos entrar em contato</h3>
+        <p class="muted">Seus dados serão usados apenas para tratar desta solicitação.</p>
+        <div class="summary" id="bookingSummary"></div>
+        <div class="field-grid">
+          <label class="field full">Nome completo<input id="patientName" name="patientName" type="text" autocomplete="name" placeholder="Como podemos chamar você?" maxlength="100" required></label>
+          <label class="field">WhatsApp<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(44) 99999-9999" inputmode="tel" maxlength="16" required></label>
+          <label class="field">E-mail <span class="optional">(opcional)</span><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com"></label>
+          <label class="field full">Observação <span class="optional">(opcional)</span><textarea id="message" name="message" rows="3" maxlength="500" placeholder="Se desejar, deixe uma informação breve. Evite incluir dados sensíveis."></textarea></label>
+        </div>
+        <label class="consent"><input id="consent" type="checkbox" required><span>Autorizo o uso destes dados para contato e organização desta solicitação de agendamento.</span></label>
+        <div class="notice"><span>ⓘ</span><p>Ao continuar, o WhatsApp será aberto com uma mensagem pronta. Revise e envie a mensagem para concluir a solicitação.</p></div>
+        <div class="actions split"><button class="btn secondary" type="button" data-back="2">Voltar</button><button class="btn primary" type="submit">Solicitar pelo WhatsApp <span>↗</span></button></div>
+        <p id="formError" class="form-error" role="alert"></p>
+      </section>
+    </form>
+  </section>
+  <aside class="below-note"><span>♡</span><p><strong>Um primeiro passo, no seu tempo.</strong><br>Se tiver dúvidas antes de agendar, entre em contato pelo WhatsApp.</p></aside>
+</main>
+
+<footer><span>Psicologia & Cuidado</span><p>Atendimento ético, respeitoso e acolhedor.</p><small>Este formulário é destinado à solicitação de agendamento, não a atendimentos de urgência.</small></footer>
+<a class="floating-help" id="helpLink" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">✆</a>
+<script>
+  // O link de ajuda é preenchido com o número definido em js/config.js.
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.AGENDA_CONFIG?.whatsapp) {
+      document.getElementById('helpLink').href = 'https://wa.me/' + window.AGENDA_CONFIG.whatsapp;
+    }
+  });
+</script>
+</body>
+</html>

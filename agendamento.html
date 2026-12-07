@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Agende seu atendimento psicológico online ou presencial. Escolha o dia e o horário em tempo real.">
+<meta name="theme-color" content="#426b58">
+<title>Agendar | Psicologia & Cuidado</title>
+
+<!-- Favicon -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- CSS | base → componentes → layout → responsivo → agendamento -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/agendamento.css">
+
+<!-- JS -->
+<script src="js/vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/core.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/agendamento-public.js" defer></script>
+</head>
+
+<body>
+
+<!-- ===================== Cabeçalho ===================== -->
+<header>
+  <div class="logo">Psicologia & Cuidado</div>
+
+  <button class="menu" aria-label="Abrir menu"
+  aria-expanded="false" aria-controls="nav">☰</button>
+
+  <nav id="nav">
+    <a href="index.html#inicio">Início</a>
+    <a href="index.html#sobre">Sobre mim</a>
+    <a href="index.html#servicos">Especialidades</a>
+    <a href="index.html#atendimento">Atendimento</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="painel.html">Painel</a>
+  </nav>
+</header>
+
+<main class="pagina-agendamento">
+
+  <!-- ===================== Destaque ===================== -->
+  <section class="hero-ag">
+    <span class="tag">Agendamento online</span>
+    <h1>Escolha seu horário.</h1>
+    <p>
+      Veja os horários disponíveis em tempo real e reserve em poucos cliques.
+      Você recebe a confirmação pelo contato informado.
+    </p>
+  </section>
+
+  <!-- ===================== Conteúdo ===================== -->
+  <div class="conteudo-agendamento">
+    <a class="voltar-site" href="index.html">← Voltar ao site</a>
+
+    <div id="conteudo-agendamento">
+      <div class="carregando">Carregando horários…</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===================== Rodapé ===================== -->
+<footer>
+  <div class="logo" style="color:white">
+    Psicologia & Cuidado
+  </div>
+
+  <p>© 2026 Psicologia & Cuidado. Todos os direitos reservados.</p>
+  <p>Atendimento psicológico com ética, respeito e acolhimento.</p>
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/5500000000000"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Conversar pelo WhatsApp">✆</a>
+
+</body>
+</html>

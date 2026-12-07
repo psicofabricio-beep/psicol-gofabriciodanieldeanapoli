@@ -1,0 +1,311 @@
+/* ==========================================================================
+   COMPONENTES — Elementos reutilizáveis
+   Logo, tags, títulos, botões, cards, formulário e WhatsApp.
+   ========================================================================== */
+
+/* ---------- Logo ---------- */
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+/* ---------- Tag de destaque ---------- */
+.tag {
+  color: var(--green);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+/* ---------- Título de seção ---------- */
+.section-title {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-title span {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title h2 {
+  color: var(--dark);
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+/* ---------- Botão ---------- */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 15px 27px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+/* ---------- Menu hambúrguer (mobile) ---------- */
+.menu {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+/* ---------- Cards de especialidade ---------- */
+.card {
+  background: white;
+  padding: 35px 27px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 30px #0000000d;
+}
+
+.card .icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* ---------- Formulário ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea, select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: auto;
+  accent-color: var(--green);
+  transform: scale(1.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 27px;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 200;
+}
+
+/* ==========================================================================
+   SISTEMA — Componentes do painel e da página de agendamento
+   ========================================================================== */
+
+/* ---------- Botões do sistema ---------- */
+.btn-primario, .btn-secundario, .btn-perigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: .2s;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primario { background: var(--green); color: #fff; }
+.btn-primario:hover { background: var(--dark); }
+.btn-primario:disabled { opacity: .55; cursor: not-allowed; }
+.btn-secundario { background: #fff; color: var(--dark); border-color: #d8dcd7; }
+.btn-secundario:hover { border-color: var(--green); color: var(--green); }
+.btn-perigo { background: #b3453c; color: #fff; }
+.btn-perigo:hover { background: #8f3229; }
+.compacto { padding: 9px 14px; font-size: 13px; }
+.largo { width: 100%; }
+.grande { padding: 16px 24px; font-size: 16px; }
+.link-btn {
+  background: none; border: 0; color: var(--green); cursor: pointer;
+  font-size: 14px; text-decoration: underline; font-family: inherit; padding: 6px;
+}
+
+/* ---------- Chips de status ---------- */
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+.st-solicitado { background: #fdf3dc; color: #8a6a1a; }
+.st-confirmado { background: #dff0e4; color: #2f6b45; }
+.st-cancelado  { background: #f6e1df; color: #98463d; }
+.st-concluido  { background: #e2ebe6; color: #426b58; }
+
+/* ---------- Mini botões ---------- */
+.mini-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: 1px solid #d8dcd7;
+  background: #fff;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+}
+.mini-btn:hover { border-color: var(--green); color: var(--green); }
+.mini-btn.ok { color: #2f6b45; border-color: #bcd9c6; }
+.mini-btn.ruim { color: #98463d; border-color: #e3c3bf; }
+.mini-btn:disabled { opacity: .4; cursor: default; }
+
+/* ---------- Estados ---------- */
+.carregando { padding: 44px 20px; text-align: center; color: #7a857d; font-size: 14px; }
+.vazio {
+  padding: 44px 20px; text-align: center; color: #7a857d;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.vazio strong { color: var(--dark); font-size: 16px; }
+.vazio-inline { color: #8a938c; font-size: 13px; padding: 6px 0; }
+.erro-painel {
+  margin: 24px; padding: 16px 18px; background: #f9e6e4; color: #8f3229;
+  border-radius: 8px; font-size: 14px;
+}
+.erro-inline { color: #98463d; font-size: 13px; margin-top: 6px; }
+.dica { color: #7a857d; font-size: 13px; line-height: 1.55; }
+
+.sem-conexao {
+  margin: 30px auto; max-width: 560px; background: #fdf6e3;
+  border: 1px solid #efe0b8; border-radius: 10px; padding: 22px;
+  display: flex; flex-direction: column; gap: 8px; font-size: 14px;
+  color: #6f6238; text-align: center;
+}
+
+/* ---------- Toast ---------- */
+#toast-global {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 24px);
+  background: var(--dark);
+  color: #fff;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 900;
+  max-width: 90vw;
+  text-align: center;
+}
+#toast-global.visivel { opacity: 1; transform: translate(-50%, 0); }
+#toast-global.erro { background: #8f3229; }
+
+/* ---------- Modal ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 42, 35, .65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 500;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #edeee9;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
+.modal-cabecalho h3 { font-size: 17px; color: var(--dark); }
+.modal-fechar {
+  border: 0; background: none; font-size: 26px; line-height: 1;
+  cursor: pointer; color: #8a938c;
+}
+.modal-corpo { padding: 22px; }
+.modal-acoes {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-top: 18px; flex-wrap: wrap;
+}
+.form-modal { display: flex; flex-direction: column; gap: 12px; }
+.form-modal label, .campo label {
+  font-size: 13px; font-weight: bold; color: var(--dark);
+}
+.linha-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.dica-campo { display: flex; flex-direction: column; gap: 4px; }
+.dica-item {
+  text-align: left; padding: 8px 10px; border: 1px solid #e3e5df;
+  background: #fafbf8; border-radius: 6px; cursor: pointer;
+  font-size: 13px; font-family: inherit; color: var(--text);
+}
+.dica-item:hover { border-color: var(--green); color: var(--green); }
+.confirmar-caixa p { color: var(--text); font-size: 15px; line-height: 1.5; }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Painel administrativo: agenda, pacientes, dados e configurações.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#263e33">
+<title>Painel | Psicologia & Cuidado</title>
+
+<!-- Favicon -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- CSS | base → componentes → painel -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/painel.css">
+
+<!-- JS | ordem importa: biblioteca → config → núcleo → módulos → painel -->
+<script src="js/vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/core.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/csv.js" defer></script>
+<script src="js/agenda.js" defer></script>
+<script src="js/pacientes.js" defer></script>
+<script src="js/configuracoes.js" defer></script>
+<script src="js/dados.js" defer></script>
+<script src="js/painel.js" defer></script>
+</head>
+
+<body>
+
+<!-- O conteúdo inteiro é montado por js/painel.js (login → shell → seções) -->
+<div id="app-painel">
+  <div class="tela-central">
+    <div class="carregando">Carregando o painel…</div>
+  </div>
+</div>
+
+</body>
+</html>

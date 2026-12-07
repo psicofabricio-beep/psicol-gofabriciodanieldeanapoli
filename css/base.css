@@ -1,0 +1,30 @@
+/* ==========================================================================
+   BASE — Variáveis, reset e estilos globais
+   Ordem de carregamento: base → components → layout → responsive
+   ========================================================================== */
+
+:root {
+  --green: #426b58;
+  --dark: #263e33;
+  --light: #f5f4ed;
+  --cream: #eae9df;
+  --text: #343c36;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}

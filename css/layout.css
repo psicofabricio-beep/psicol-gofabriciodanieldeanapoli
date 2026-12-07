@@ -1,0 +1,175 @@
+/* ==========================================================================
+   LAYOUT — Estrutura das seções
+   Cabeçalho, hero, sobre, serviços, atendimento, contato e rodapé.
+   ========================================================================== */
+
+/* ---------- Cabeçalho ---------- */
+header {
+  background: var(--white);
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px #0000000c;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+/* ---------- Hero (destaque) ---------- */
+.hero {
+  background: var(--light);
+  min-height: 570px;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  color: var(--dark);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  width: 43%;
+  max-width: 470px;
+  height: 390px;
+  border-radius: 180px 180px 10px 10px;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+/* ---------- Seções (padrão) ---------- */
+section {
+  padding: 85px 8%;
+}
+
+/* ---------- Sobre ---------- */
+.about {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+}
+
+.about img {
+  width: 43%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h2 {
+  font-size: 35px;
+  color: var(--dark);
+  margin: 15px 0;
+}
+
+.about-content p {
+  color: #666;
+  margin-bottom: 18px;
+}
+
+/* ---------- Serviços ---------- */
+.services {
+  background: var(--light);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* ---------- Faixa de atendimento online ---------- */
+.online {
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.online h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.online p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #e4ebe5;
+}
+
+.online .btn {
+  background: white;
+  color: var(--green);
+}
+
+/* ---------- Contato ---------- */
+.contact {
+  background: var(--light);
+}
+
+.contact-container {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.contact-info h3 {
+  color: var(--dark);
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  margin: 15px 0;
+  color: #666;
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 35px 8%;
+  text-align: center;
+}
+
+footer p {
+  font-size: 13px;
+  color: #d1d9d2;
+  margin-top: 8px;
+}
